@@ -1,0 +1,38 @@
+<mjml>
+  <mj-body>
+    <mj-section background-color="#ffffff" padding="20px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold" color="#333333">
+          🎉 Bienvenue {{ user.full_name }} !
+        </mj-text>
+        <mj-text font-size="16px" color="#555555">
+          Ton compte vient d’être créé avec succès. Voici les informations de connexion :
+        </mj-text>
+
+        <mj-divider border-color="#dddddd" />
+
+        <mj-text font-size="14px" color="#333333">
+          <strong>Nom d'utilisateur :</strong> {{ user.email }}<br />
+          <strong>Mot de passe :</strong> {{ password }}
+        </mj-text>
+
+        <mj-button href="{{ app_link }}" background-color="#057ABB" color="white" padding="20px 0">
+          Accéder à l'application
+        </mj-button>
+
+        <mj-text font-size="12px" color="#999999">
+          🔒 Pour des raisons de sécurité, pense à changer ton mot de passe dès ta première
+          connexion.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#f4f4f4">
+      <mj-column>
+        <mj-text align="center" font-size="12px" color="#aaaaaa">
+          © {{ year }} TonApplication. Tous droits réservés.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
