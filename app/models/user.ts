@@ -92,6 +92,11 @@ export default class User extends compose(BaseModel, AuthFinder, SoftDeletes) {
       createOptions
     )
 
+    if (this.shouldSkipCredentialsEmail(user)) {
+      this._password = ''
+      return
+    }
+
     // 2) Send credentials email via SMTP
     Sender.dispatch({
       type: 'email',
@@ -108,6 +113,10 @@ export default class User extends compose(BaseModel, AuthFinder, SoftDeletes) {
     })
 
     this._password = ''
+  }
+
+  private static shouldSkipCredentialsEmail(user: User) {
+    return env.get('DISABLE_USER_EMAILS') === 'true' || user.email.endsWith('.test')
   }
 
   @belongsTo(() => Role, {

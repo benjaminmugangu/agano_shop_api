@@ -1,11 +1,14 @@
 import env from '#start/env'
 import { defineConfig } from '@rlanz/bull-queue'
 
+const useTls = env.get('QUEUE_REDIS_TLS') === 'true'
+
 export default defineConfig({
   defaultConnection: {
     host: env.get('QUEUE_REDIS_HOST'),
     port: env.get('QUEUE_REDIS_PORT'),
     password: env.get('QUEUE_REDIS_PASSWORD'),
+    ...(useTls ? { tls: {} } : {}),
   },
 
   queue: {},
